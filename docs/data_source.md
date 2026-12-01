@@ -9,8 +9,8 @@
 | Licence | U.S. federal government work (public domain) |
 | Format | Comma-delimited text files inside each ZIP, as several linked tables (FOICU institution profile, FS220-series financial-statement schedules, AcctDesc account-description dictionary), joined on charter number + cycle date |
 | Data dictionary | No single XLSX like SBA's — field meanings come from NCUA's "Call Report Forms & Instructions Archive" (linked from the source page) plus the AcctDesc table included in every quarterly extract |
-| Quarters used | To be fixed in Stage 2, once we settle how many trailing quarters the deterioration panel needs |
-| Downloaded | One quarter so far: 2026-06, with `src/data_download.py` into `data/raw/ncua/2026-06/` (git-ignored) |
+| Quarters used | 14 quarters, 2023-03 to 2026-06 (see D2.4) |
+| Downloaded | 2026-12-01 for 2023-03 to 2026-03 (2026-06 earlier), with `python src/data_download.py 2023-03 2026-06` into `data/raw/ncua/` (git-ignored) |
 
 ## Why this replaced the SBA dataset
 
