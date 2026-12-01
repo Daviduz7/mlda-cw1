@@ -1,0 +1,54 @@
+{
+  "decisions": "D5.4-D5.6",
+  "training_quarters": [
+    "2023-06",
+    "2023-09",
+    "2023-12",
+    "2024-03",
+    "2024-06",
+    "2024-09",
+    "2024-12"
+  ],
+  "training_rows": 26017,
+  "features": [
+    "delinq_rate",
+    "nw_ratio",
+    "d_delinq_prev",
+    "d_nw_prev",
+    "net_charge_off_rate",
+    "return_on_assets",
+    "loan_to_share",
+    "loans_to_assets",
+    "asset_growth",
+    "loan_growth",
+    "log10_assets",
+    "cu_type",
+    "limited_inc"
+  ],
+  "parameters": {
+    "model__learning_rate": 0.03,
+    "model__max_iter": 300,
+    "model__max_leaf_nodes": 7,
+    "model__min_samples_leaf": 200,
+    "model__l2_regularization": 1.0
+  },
+  "seed": 42,
+  "band_edges_assets": [
+    10000000,
+    50000000,
+    100000000,
+    500000000
+  ],
+  "band_rates": {
+    "$10-50M": 0.17364796206390426,
+    "$50-100M": 0.1111111111111111,
+    "$100-500M": 0.057656947727869716,
+    ">=$500M": 0.0429726000394244
+  },
+  "operating_points": {
+    "base rate": 1.0,
+    "2x base rate": 2.0
+  },
+  "scikit_learn": "1.9.1",
+  "model_sha256": "7097f90883d4f34a82577dc25d30d179260771a4403e8627f6c10904c77195df"
+}
