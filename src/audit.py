@@ -39,12 +39,13 @@ def rule_flags(panel: pd.DataFrame) -> dict[str, tuple[str, pd.Series]]:
         "negative YTD charge-offs": ("impossible", p.charge_offs_ytd < 0),
         "negative YTD recoveries": ("impossible", p.recoveries_ytd < 0),
         "delinquent loans > total loans": ("impossible", p.delinquent_loans_60d > p.total_loans),
-        "total loans > total assets": ("impossible", p.total_loans > p.total_assets),
         "net worth > total assets": ("impossible", p.net_worth > p.total_assets),
         "net worth ratio > 100%": ("impossible", p.net_worth_ratio_bp > 10_000),
         # The first US credit union opened after 1900, so smaller values
         # (in practice 0) are placeholders for "unknown".
         "year opened before 1900": ("impossible", p.year_opened < 1900),
+        # Possible: total assets are net of the loan-loss allowance, loans are gross.
+        "total loans > total assets": ("unusual", p.total_loans > p.total_assets),
         # Possible when losses have eaten all the equity.
         "shares and deposits > total assets": ("unusual", p.total_shares_deposits > p.total_assets),
         "negative net worth": ("unusual", p.net_worth < 0),
