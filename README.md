@@ -10,12 +10,24 @@ Project set up. Dataset, analysis, models and app are added stage by stage.
 _To be completed once the dataset and problem are chosen._
 
 ## Setup
-Requires [uv](https://docs.astral.sh/uv/). Python 3.12 is pinned in .python-version.
+Python 3.12. With [uv](https://docs.astral.sh/uv/):
 
     uv sync
 
+Or with pip, inside a virtual environment:
+
+    pip install -r requirements.txt
+
+`requirements.txt` is exported from `uv.lock`; regenerate it after changing dependencies:
+
+    uv export --format requirements-txt --no-hashes --all-groups --no-emit-project -o requirements.txt
+
 ## Run the notebooks
-_To be completed._
+Download the raw data first (not stored in the repository):
+
+    uv run python -m src.data_download 2023-03 2026-06
+
+Then run the notebooks in `notebooks/` in number order. Notebook 07 takes several minutes.
 
 ## Run the Streamlit app
 _To be completed._
@@ -27,7 +39,8 @@ _To be completed._
 otebooks/: analysis notebooks, numbered in order
 - src/: shared code used by notebooks and app
 - models/: saved trained pipelines
-- eports/figures/: exported figures
+- 
+eports/figures/: exported figures
 - docs/decision_log.md: every design choice with its justification
 
 ## Licence
