@@ -13,3 +13,6 @@ wheels/
 .env
 .streamlit/secrets.toml
 .DS_Store
+
+data/raw/*
+!data/raw/.gitkeep
