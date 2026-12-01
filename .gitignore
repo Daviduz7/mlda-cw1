@@ -16,3 +16,7 @@ wheels/
 
 data/raw/*
 !data/raw/.gitkeep
+
+# Rebuilt from raw data by: python -m src.labels
+data/processed/*
+!data/processed/.gitkeep

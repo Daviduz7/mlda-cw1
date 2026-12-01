@@ -91,10 +91,19 @@ def label(transitions: pd.DataFrame, rule: dict, suffix: str = "") -> pd.DataFra
     d_delinq = transitions[f"d_delinq{suffix}"]
     d_nw = transitions[f"d_nw{suffix}"]
     defined = d_delinq.notna() & d_nw.notna()
+    net_worth_signal = d_nw <= -rule["nw_fall"]
+    if rule.get("require_dollar_fall"):
+        # The ratio also drops when assets grow, so ask for a real fall in dollars
+        # over the same pair of quarters.
+        if suffix:
+            dollar_change = transitions["net_worth"] - transitions["net_worth_prev"]
+        else:
+            dollar_change = transitions["net_worth_next"] - transitions["net_worth"]
+        net_worth_signal &= dollar_change < 0
     flags = pd.DataFrame(
         {
             "delinquency": d_delinq >= rule["delinq_rise"],
-            "net_worth": d_nw <= -rule["nw_fall"],
+            "net_worth": net_worth_signal,
         }
     )
     flags["either"] = flags["delinquency"] | flags["net_worth"]
