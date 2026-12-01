@@ -1,9 +1,20 @@
 [project]
 name = "mlda-cw1"
 version = "0.1.0"
-description = "Add your description here"
+description = "Early warning of asset-quality deterioration in US credit unions"
 readme = "README.md"
 requires-python = ">=3.12"
+# Lower bounds are the versions the notebooks were run with.
 dependencies = [
-    "pandas>=3.0.6",
+    "joblib>=1.6.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "pandas>=3.1.0",
+    "scikit-learn>=1.9.1",
+]
+
+[dependency-groups]
+# Needed to run the notebooks, not by the app.
+dev = [
+    "ipykernel>=7.4.0",
 ]
