@@ -28,6 +28,12 @@ Download the raw data first (not stored in the repository):
     uv run python -m src.data_download 2023-03 2026-06
 
 Then run the notebooks in `notebooks/` in number order. Notebook 07 takes several minutes.
+Before notebook 08, fit and save the frozen model:
+
+    uv run python -m src.final_model
+
+The test split has been scored once (`src/score_test.py` refuses to run again while
+`reports/test_run.json` exists); notebook 09 only reads the saved results.
 
 ## Run the Streamlit app
 _To be completed._

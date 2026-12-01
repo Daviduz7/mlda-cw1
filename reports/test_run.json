@@ -1,0 +1,12 @@
+{
+  "scored_at": "2026-12-01T16:58:49",
+  "model_sha256": "7097f90883d4f34a82577dc25d30d179260771a4403e8627f6c10904c77195df",
+  "rule_sha256": "4afb7da1bef905c48b6a9e1974a76777b7e4f1a2fd75be2130b4186e7be0ea75",
+  "test_quarters": [
+    "2025-09",
+    "2025-12",
+    "2026-03"
+  ],
+  "rows_scored": 10697,
+  "rows_with_outcome": 10616
+}

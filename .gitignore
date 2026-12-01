@@ -20,3 +20,5 @@ data/raw/*
 # Rebuilt from raw data by: python -m src.labels
 data/processed/*
 !data/processed/.gitkeep
+# Small scored file the deployed app needs.
+!data/processed/app_scores.csv
