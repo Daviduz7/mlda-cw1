@@ -16,6 +16,22 @@ from urllib.request import urlretrieve
 import pandas as pd
 
 NCUA_URL_TEMPLATE = "https://ncua.gov/files/publications/analysis/call-report-data-{quarter}.zip"
+# Older cycles were published under another path and file name (read from NCUA's
+# quarterly-data page on 2026-12-02): QCR<YYYY><MM>.zip, e.g. QCR201203.zip.
+# Exceptions listed there (2013-06, 2010) are not handled: a failed download is
+# reported rather than guessed around.
+LEGACY_URL_TEMPLATE = "https://ncua.gov/files/publications/data-apps/QCR{year}{month}.zip"
+
+
+def candidate_urls(quarter: str) -> list[str]:
+    """Addresses to try, most likely first.
+
+    The recent pattern is tried first, so every quarter that worked before still
+    uses the same address.
+    """
+    year, month = quarter.split("-")
+    return [NCUA_URL_TEMPLATE.format(quarter=quarter),
+            LEGACY_URL_TEMPLATE.format(year=year, month=month)]
 # Anchored to the repo root, not the working directory: a notebook runs from
 # notebooks/, and a relative path put raw data there, outside the .gitignore rule.
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -30,18 +46,33 @@ def quarter_range(first: str, last: str) -> list[str]:
 
 def download_quarter(quarter: str, list_files: bool = True) -> Path:
     """Download and extract one quarter, e.g. quarter='2026-06'."""
-    url = NCUA_URL_TEMPLATE.format(quarter=quarter)
     out_dir = RAW_DIR / quarter
-    out_dir.mkdir(parents=True, exist_ok=True)
+    # The file keeps one name whichever address it came from.
     zip_path = out_dir / f"call-report-data-{quarter}.zip"
 
     if not zip_path.exists():
-        print(f"Downloading {url} ...")
+        out_dir.mkdir(parents=True, exist_ok=True)
         # Download under a temporary name: an interrupted download must not be
         # mistaken for a complete file on the next run.
         part_path = zip_path.with_suffix(".part")
-        urlretrieve(url, part_path)
-        part_path.replace(zip_path)
+        errors = []
+        for url in candidate_urls(quarter):
+            print(f"Downloading {url} ...")
+            try:
+                urlretrieve(url, part_path)
+            except OSError as error:  # includes HTTP errors such as 404
+                errors.append(f"{url}: {error}")
+                continue
+            # A server can answer 200 with an error page, so check it is a zip.
+            if zipfile.is_zipfile(part_path):
+                part_path.replace(zip_path)
+                break
+            errors.append(f"{url}: not a zip file")
+        else:
+            part_path.unlink(missing_ok=True)
+            if not any(out_dir.iterdir()):
+                out_dir.rmdir()  # do not leave an empty folder behind
+            raise RuntimeError(f"Could not download {quarter}:\n  " + "\n  ".join(errors))
     else:
         print(f"Already downloaded: {zip_path.relative_to(PROJECT_ROOT)}")
 
