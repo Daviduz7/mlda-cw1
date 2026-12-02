@@ -65,7 +65,15 @@ def load_data_table(path: Path) -> pd.DataFrame:
 def load_quarter(quarter_dir: Path) -> pd.DataFrame:
     """Join FOICU, FS220 and FS220A for one extracted quarter."""
     quarter_dir = Path(quarter_dir)
-    panel = load_data_table(quarter_dir / "FOICU.txt")[KEYS + PROFILE_COLUMNS]
+    foicu = load_data_table(quarter_dir / "FOICU.txt")
+    # IsMDI does not exist in files before 2022-03. Fill it with a missing value
+    # (not False, which would claim the credit union is not an MDI) so that the
+    # older quarters load. Files that have the column go through the same steps
+    # as before.
+    has_ismdi = "ISMDI" in foicu.columns
+    if not has_ismdi:
+        foicu["ISMDI"] = pd.array([pd.NA] * len(foicu), dtype="boolean")
+    panel = foicu[KEYS + PROFILE_COLUMNS]
 
     for file_name, accounts in [
         ("FS220.txt", FS220_ACCOUNTS),
@@ -87,9 +95,10 @@ def load_quarter(quarter_dir: Path) -> pd.DataFrame:
 
     # IsMDI is filed as 0/1 up to 2024-09 and as True/False from 2024-12. Stacking
     # the two silently changes the type, so convert here, refusing other values.
-    if not panel["ISMDI"].isin([0, 1]).all():
-        raise ValueError(f"Unexpected IsMDI values in {quarter_dir.name}")
-    panel["ISMDI"] = panel["ISMDI"].astype(bool)
+    if has_ismdi:
+        if not panel["ISMDI"].isin([0, 1]).all():
+            raise ValueError(f"Unexpected IsMDI values in {quarter_dir.name}")
+        panel["ISMDI"] = panel["ISMDI"].astype(bool)
 
     panel["CYCLE_DATE"] = pd.to_datetime(panel["CYCLE_DATE"], format="%m/%d/%Y %H:%M:%S")
     panel.columns = panel.columns.str.lower()
