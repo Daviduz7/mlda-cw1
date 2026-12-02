@@ -183,3 +183,31 @@ def leavers_and_arrivals(panel: pd.DataFrame) -> pd.DataFrame:
                         "arrived_since_previous": counts["arrived"],
                         "returned_after_gap": counts["returned_after_gap"]})
     return out
+
+
+# ---------------------------------------------------------------------------
+# Step 3: whole basis points for ACCT_998 (D6.3). New functions only; nothing
+# above changes, so notebook 11 and the earlier checks behave as before.
+# ---------------------------------------------------------------------------
+
+def round_net_worth_ratio(panel: pd.DataFrame) -> pd.DataFrame:
+    """Make net_worth_ratio_bp a whole number in every quarter.
+
+    Three 2021 quarters store decimals (for example 1123.5826), the others whole
+    basis points. Rounding to the nearest whole basis point puts all quarters on
+    one footing, so changes are always differences of whole numbers. A tie (an
+    exact .5) goes up; none occurs in this data. The original value stays in
+    net_worth_ratio_bp_raw so the change can be audited.
+
+    For quarters that are already whole numbers this changes nothing.
+    """
+    out = panel.copy()
+    raw = out["net_worth_ratio_bp"]
+    out["net_worth_ratio_bp_raw"] = raw
+    out["net_worth_ratio_bp"] = np.floor(raw + 0.5).astype("int64")
+    return out
+
+
+def load_panel_v2_prepared() -> pd.DataFrame:
+    """The v2 panel as used for labels and features."""
+    return round_net_worth_ratio(load_panel_v2())
