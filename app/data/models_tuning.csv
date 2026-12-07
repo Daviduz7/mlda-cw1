@@ -1,0 +1,16 @@
+model,settings_tried,rank,settings,cv_ap,cv_ap_std,fit_ap,chosen_setting
+logistic regression,60,1,C=10.0; class_weight=balanced; tail=0.001; shape=splines,0.2906,0.0465,0.2847,"{'C': 10.0, 'class_weight': 'balanced', 'tail': 0.001, 'shape': 'splines'}"
+logistic regression,60,2,C=1.0; class_weight=balanced; tail=0.001; shape=splines,0.2903,0.0465,0.2837,
+logistic regression,60,3,C=10.0; class_weight=balanced; tail=0.005; shape=splines,0.2901,0.0439,0.2817,
+logistic regression,60,4,C=10.0; class_weight=None; tail=0.005; shape=splines,0.2897,0.0442,0.2876,
+logistic regression,60,5,C=1.0; class_weight=None; tail=0.005; shape=splines,0.2895,0.0444,0.2869,
+random forest,36,1,class_weight=None; max_depth=10.0; max_features=sqrt; min_samples_leaf=10,0.2896,0.0411,0.5301,"{'class_weight': None, 'max_depth': 10, 'max_features': 'sqrt', 'min_samples_leaf': 10}"
+random forest,36,2,class_weight=None; max_depth=None; max_features=sqrt; min_samples_leaf=50,0.2882,0.0422,0.3917,
+random forest,36,3,class_weight=None; max_depth=10.0; max_features=sqrt; min_samples_leaf=50,0.2879,0.0423,0.375,
+random forest,36,4,class_weight=None; max_depth=6.0; max_features=sqrt; min_samples_leaf=10,0.2875,0.0393,0.3886,
+random forest,36,5,class_weight=None; max_depth=None; max_features=sqrt; min_samples_leaf=10,0.2869,0.0427,0.7226,
+hist gradient boosting,72,1,l2_regularization=1.0; learning_rate=0.03; max_iter=300; max_leaf_nodes=7; min_samples_leaf=200,0.2923,0.042,0.3608,"{'l2_regularization': 1.0, 'learning_rate': 0.03, 'max_iter': 300, 'max_leaf_nodes': 7, 'min_samples_leaf': 200}"
+hist gradient boosting,72,2,l2_regularization=0.0; learning_rate=0.03; max_iter=300; max_leaf_nodes=7; min_samples_leaf=200,0.2916,0.0423,0.3615,
+hist gradient boosting,72,3,l2_regularization=1.0; learning_rate=0.03; max_iter=100; max_leaf_nodes=7; min_samples_leaf=200,0.2914,0.04,0.3197,
+hist gradient boosting,72,4,l2_regularization=1.0; learning_rate=0.03; max_iter=100; max_leaf_nodes=7; min_samples_leaf=50,0.2913,0.0398,0.3236,
+hist gradient boosting,72,5,l2_regularization=0.0; learning_rate=0.01; max_iter=300; max_leaf_nodes=7; min_samples_leaf=200,0.2911,0.0399,0.32,

@@ -1,0 +1,33 @@
+metric,fold,forecaster,value
+average precision,2024-03,persistence,0.131
+average precision,2024-03,logistic regression,0.287
+average precision,2024-03,random forest,0.293
+average precision,2024-03,hist gradient boosting,0.287
+average precision,2024-06,persistence,0.11
+average precision,2024-06,logistic regression,0.253
+average precision,2024-06,random forest,0.269
+average precision,2024-06,hist gradient boosting,0.268
+average precision,2024-09,persistence,0.152
+average precision,2024-09,logistic regression,0.368
+average precision,2024-09,random forest,0.354
+average precision,2024-09,hist gradient boosting,0.362
+average precision,2024-12,persistence,0.109
+average precision,2024-12,logistic regression,0.255
+average precision,2024-12,random forest,0.243
+average precision,2024-12,hist gradient boosting,0.252
+precision % at persistence alert count,2024-03,persistence,24.5
+precision % at persistence alert count,2024-03,logistic regression,37.3
+precision % at persistence alert count,2024-03,random forest,35.3
+precision % at persistence alert count,2024-03,hist gradient boosting,36.6
+precision % at persistence alert count,2024-06,persistence,17.4
+precision % at persistence alert count,2024-06,logistic regression,26.6
+precision % at persistence alert count,2024-06,random forest,27.6
+precision % at persistence alert count,2024-06,hist gradient boosting,28.4
+precision % at persistence alert count,2024-09,persistence,22.5
+precision % at persistence alert count,2024-09,logistic regression,44.2
+precision % at persistence alert count,2024-09,random forest,43.6
+precision % at persistence alert count,2024-09,hist gradient boosting,44.4
+precision % at persistence alert count,2024-12,persistence,17.4
+precision % at persistence alert count,2024-12,logistic regression,25.2
+precision % at persistence alert count,2024-12,random forest,24.2
+precision % at persistence alert count,2024-12,hist gradient boosting,24.8

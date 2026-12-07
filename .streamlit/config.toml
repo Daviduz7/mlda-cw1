@@ -1,0 +1,7 @@
+# Settings for the app. No secrets belong here (.streamlit/secrets.toml is git-ignored).
+[browser]
+# Do not send usage statistics, and do not ask for an email address on the first local run.
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#257de0"

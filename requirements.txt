@@ -125,3 +125,34 @@ tzdata==2026.4 ; sys_platform == 'emscripten' or sys_platform == 'win32'
     # via pandas
 wcwidth==0.9.5
     # via prompt-toolkit
+# --- Added by hand for the Streamlit app (Streamlit 1.68.0, Plotly 7.2.0 and what they need) ---
+# uv is not available in the shell used to add these, so uv.lock does not contain them yet.
+# After running "uv lock" and the uv export command in the README, this section is replaced by a generated one.
+altair==6.3.0
+anyio==4.16.0
+attrs==26.1.0
+click==8.1.6
+h11==0.16.0
+idna==3.6
+itsdangerous==2.2.0
+jinja2==3.1.6
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+markupsafe==2.1.5
+plotly==7.2.0
+protobuf==7.36.2
+pyarrow==26.0.1
+pydeck==0.9.3
+python-multipart==0.0.34
+referencing==0.37.0
+requests==2.31.0
+rpds-py==2026.9.1
+starlette==1.10.0
+streamlit==1.68.0
+uvicorn==0.55.0
+watchdog==7.1.1
+websockets==17.4
+# Further packages pip resolved for the above (versions found on the day they were added):
+certifi==2026.11.20
+charset-normalizer==3.5.3
+urllib3==2.8.0

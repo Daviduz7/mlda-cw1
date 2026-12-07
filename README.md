@@ -35,19 +35,55 @@ Before notebook 08, fit and save the frozen model:
 The test split has been scored once (`src/score_test.py` refuses to run again while
 `reports/test_run.json` exists); notebook 09 only reads the saved results.
 
-## Run the Streamlit app
-_To be completed._
+## Run and deploy the app
+The app is a multi-page Streamlit app. **Entry point: `app/Home.py`** (the other pages are in `app/pages/`).
+It reads only small saved files (`app/data/`, `data/processed/app_scores.csv`, `models/`, `reports/`,
+`docs/decision_log.md`), never the raw data, and makes no network calls.
+
+Run locally (Python 3.12), from the repository root.
+
+Linux or macOS:
+
+    pip install -r requirements.txt
+    python -m streamlit run app/Home.py
+
+Windows PowerShell with uv:
+
+    uv sync
+    uv run streamlit run app/Home.py
+
+Check the pages without a browser:
+
+    python tests/test_app_smoke.py
+
+Deploy on [Streamlit Community Cloud](https://share.streamlit.io) from the public GitHub repository:
+
+1. Make sure `uv.lock` and `requirements.txt` are up to date (a stale `uv.lock` is used first by the cloud):
+
+       uv lock
+       uv export --format requirements-txt --no-hashes --all-groups --no-emit-project -o requirements.txt
+
+2. Push the repository to GitHub (public), including the files the app needs: `app/`, `src/`, `models/`,
+   `reports/`, `docs/decision_log.md`, `data/processed/app_scores.csv`, `.streamlit/config.toml`,
+   `pyproject.toml`, `requirements.txt` and `uv.lock`.
+3. On Community Cloud choose **New app**, pick the repository and branch, and set **Main file path** to `app/Home.py`.
+4. Under **Advanced settings** choose **Python 3.12** (the version in `.python-version`), then **Deploy**.
+
+The summary tables in `app/data/` are built from data that is not in the repository. To rebuild them
+locally after downloading the raw data:
+
+    python -m src.app_summaries
+    python -m src.app_notebook_tables
 
 ## Repository structure
-- pp/: Streamlit multi-page application
-- data/raw/, data/processed/: original and processed data
-- 
-otebooks/: analysis notebooks, numbered in order
-- src/: shared code used by notebooks and app
-- models/: saved trained pipelines
-- 
-eports/figures/: exported figures
-- docs/decision_log.md: every design choice with its justification
+- `app/`: Streamlit multi-page application (`Home.py`, `pages/`, `common.py`, `inference.py`, `data/`)
+- `data/raw/`, `data/processed/`: original and processed data (raw data is not stored in the repository)
+- `notebooks/`: analysis notebooks, numbered in order
+- `src/`: shared code used by notebooks and app
+- `models/`: the saved final pipeline and its rule
+- `reports/`: saved test results and figures
+- `tests/`: smoke tests for the app
+- `docs/decision_log.md`: every design choice with its justification
 
 ## Licence
 MIT. See LICENSE.
